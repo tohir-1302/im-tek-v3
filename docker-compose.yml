@@ -1,0 +1,30 @@
+services:
+
+  frontend:
+    build: frontend
+    ports:
+      - 3080:80
+    volumes:
+      # Re-use local composer cache via host-volume
+      - ~/.composer-docker/cache:/root/.composer/cache:delegated
+      # Mount source-code for development
+      - ./:/app
+
+  backend:
+    build: backend
+    ports:
+      - 3180:80
+    volumes:
+      # Re-use local composer cache via host-volume
+      - ~/.composer-docker/cache:/root/.composer/cache:delegated
+      # Mount source-code for development
+      - ./:/app
+
+  pgsql:
+    image: postgres:latest
+    ports:
+      - 6460:54332
+    environment:
+      - POSTGRES_DB=im_tek_v3
+      - POSTGRES_USER=im_tek_version_three
+      - POSTGRES_PASSWORD=im_tek_version_three_secret
